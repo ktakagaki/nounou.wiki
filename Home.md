@@ -6,4 +6,4 @@ Welcome to the nounou wiki!
 - Basic use examples
     -   MATLAB
     -   Mathematica
-- API
+- [API](https://github.com/ktakagaki/nounou/blob/master/doc/api/index.html)
