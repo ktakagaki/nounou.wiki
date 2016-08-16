@@ -16,7 +16,7 @@ Given the large bit width and the need to accomodate ```UInt64``` (which is not 
 
 _One may be tempted to represent such timestamps with a standard 64-bit ```double```. This is incorrect and may lead to sporadic precision errors. For example, the [standard IEEE 754 ```double```](https://en.wikipedia.org/wiki/Floating_point) is 54-bit mantissa and an 11-bit exponent. Therefore, as the timestamp goes into the high range (of example a ```UInt64``` representation), all precision which cannot fit into 54 bits will be truncated. If a ```double``` is used to represent a ```UInt64``` timestamp using all significant bits, then the loss of precision will be up to 10 bits, i.e. 1024, and your microsecond precision will now be millisecond precision._
 
-_This issue can cause insidious (and hard to repreoduce/debug) errors, since they do not raise any overflow or other explicit errors. This can be quite relevant when handling spike timings and for calculating metrics where spike coherence on the ~ms timescale is important._
+_This issue can cause insidious (and hard to repreoduce/debug) errors, since they do not raise any overflow or other explicit errors. This can be quite relevant when handling spike timings and for calculating metrics where spike coherence on the ~ms timescale is important. General mathematical/data programming languages (such as Matlab or Python) can complicate the problem further by automatically converting types between integer and double representations, without your knowledge._
 
 ##2. Data sample/frames
 This is the most relative intuitive unit, the number of data samples (or image frames) which have elapsed. For example, your acquired continuous electrode recording may look like this:
